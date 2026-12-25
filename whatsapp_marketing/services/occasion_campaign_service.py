@@ -24,10 +24,12 @@ from frappe.utils import getdate, nowdate, now_datetime, cint, add_days
 from whatsapp_marketing.services.message_processor import enqueue_message
 
 
-def get_eligible_customers(campaign):
+def get_eligible_customers(campaign, repeat_daily=False):
     """Return eligible Customer Contact names for an Occasion Campaign.
 
     Eligibility = business match + occasion type + consent + per-year dedup.
+    For a `repeat_daily` campaign, the per-year dedup is BYPASSED so the
+    campaign re-sends to the day's eligibles every day (not just once a year).
     Returns list of dicts {name, customer_name, whatsapp_number, mobile_number}.
     """
     today = getdate(nowdate())
@@ -55,7 +57,7 @@ def get_eligible_customers(campaign):
         customer = frappe.get_doc("Customer Contact", occ.customer)
         if not _has_consent(customer):
             continue
-        if _already_sent_this_year(customer.name, campaign.occasion_type, today.year):
+        if not repeat_daily and _already_sent_this_year(customer.name, campaign.occasion_type, today.year):
             continue
         eligible.append({
             "name": customer.name,
@@ -93,14 +95,20 @@ def send_occasion_campaign(campaign_name, commit=False, confirm=False):
             frappe.ValidationError,
         )
 
-    eligible = get_eligible_customers(campaign)
+    eligible = get_eligible_customers(campaign, repeat_daily=campaign.repeat_daily)
     if not eligible:
         frappe.db.set_value("Occasion Campaign", campaign.name, {
             "eligible_count": 0,
             "sent_count": 0,
-            "campaign_status": "Completed",
+            "campaign_status": "Scheduled" if campaign.repeat_daily else "Completed",
             "last_run_at": now_datetime(),
         })
+        if campaign.repeat_daily:
+            # No eligibles today — reschedule to tomorrow and keep trying.
+            next_run = add_days(campaign.scheduled_datetime or now_datetime(), 1)
+            frappe.db.set_value("Occasion Campaign", campaign.name, {
+                "scheduled_datetime": next_run,
+            })
         if commit:
             frappe.db.commit()
         return {"enqueued": 0, "eligible": 0}
@@ -170,6 +178,17 @@ def send_occasion_campaign(campaign_name, commit=False, confirm=False):
         "finished_at": now_datetime(),
         "status": "Completed",
     })
+
+    # Recurring campaign: after firing, reschedule for tomorrow (same time) and
+    # keep it Scheduled so the scheduler fires it again tomorrow. A repeat_daily
+    # campaign stays alive until it is manually stopped (status Cancelled).
+    if campaign.repeat_daily and enqueued:
+        next_run = add_days(campaign.scheduled_datetime or now_datetime(), 1)
+        frappe.db.set_value("Occasion Campaign", campaign.name, {
+            "scheduled_datetime": next_run,
+            "campaign_status": "Scheduled",
+        })
+
     if commit:
         frappe.db.commit()
     return {"enqueued": enqueued, "eligible": len(eligible), "campaign_log": log.name}

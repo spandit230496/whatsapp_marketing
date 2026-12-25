@@ -24,7 +24,7 @@
    "fieldtype": "Select",
    "in_list_view": 1,
    "label": "Action",
-   "options": "Campaign Sent\nMessage Sent\nCoupon Generated\nCoupon Redeemed\nConsent Changed\nCustomer Imported\nLogin\nTemplate Created\nSettings Changed\nCampaign Recipients Updated",
+   "options": "Campaign Sent\nMessage Sent\nCoupon Generated\nCoupon Redeemed\nConsent Changed\nCustomer Imported\nLogin\nTemplate Created\nSettings Changed\nCampaign Recipients Updated\nCampaign Stopped",
    "reqd": 1
   },
   {

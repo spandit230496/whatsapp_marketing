@@ -54,6 +54,23 @@ def send(campaign, confirm=False):
 
 
 @frappe.whitelist()
+def stop(campaign):
+    """Stop a recurring (repeat_daily) campaign. Sets status Cancelled so the
+    scheduler no longer fires it. Safe to call on any campaign."""
+    doc = check_send_permission("Occasion Campaign", campaign)
+    frappe.db.set_value("Occasion Campaign", doc.name, {"campaign_status": "Cancelled"})
+    frappe.db.commit()
+    log_audit(
+        frappe.session.user,
+        "Campaign Stopped",
+        "Occasion Campaign",
+        doc.name,
+        details=f"mode={doc.sending_mode}, repeat_daily={doc.repeat_daily}",
+    )
+    return {"name": doc.name, "campaign_status": "Cancelled"}
+
+
+@frappe.whitelist()
 def progress(campaign_log):
     """Return sending progress for a Campaign Log (success/failure/pending counts)."""
     log = check_send_permission("Campaign Log", campaign_log)

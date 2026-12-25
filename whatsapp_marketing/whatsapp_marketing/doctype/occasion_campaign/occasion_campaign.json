@@ -5,19 +5,20 @@
  "editable_grid": 0,
  "engine": "InnoDB",
  "field_order": [
-  "campaign_name",
-  "business",
-  "occasion_type",
-  "sending_mode",
-  "scheduled_datetime",
-  "whatsapp_template",
-  "occasion_offer",
-  "campaign_status",
-  "eligible_count",
-  "sent_count",
-  "delivered_count",
-  "failed_count",
-  "last_run_at"
+ "campaign_name",
+ "business",
+ "occasion_type",
+ "sending_mode",
+ "scheduled_datetime",
+ "repeat_daily",
+ "whatsapp_template",
+ "occasion_offer",
+ "campaign_status",
+ "eligible_count",
+ "sent_count",
+ "delivered_count",
+ "failed_count",
+ "last_run_at"
  ],
  "fields": [
   {
@@ -57,6 +58,13 @@
    "fieldname": "scheduled_datetime",
    "fieldtype": "Datetime",
    "label": "Scheduled Date and Time"
+  },
+  {
+   "default": "0",
+   "description": "If set, the campaign re-fires every day at the scheduled time until it is stopped.",
+   "fieldname": "repeat_daily",
+   "fieldtype": "Check",
+   "label": "Repeat Daily"
   },
   {
    "fieldname": "whatsapp_template",
