@@ -1,0 +1,187 @@
+{
+ "actions": [],
+ "creation": "2026-12-23 10:10:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "template_name",
+  "business",
+  "occasion_type",
+  "template_category",
+  "template_language",
+  "whatsapp_template_id",
+  "approval_status",
+  "active",
+  "section_body",
+  "header_type",
+  "header_text",
+  "message_body",
+  "footer",
+  "buttons",
+  "section_placeholders",
+  "placeholder_help"
+ ],
+ "fields": [
+  {
+   "fieldname": "template_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Template Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "business",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Business",
+   "options": "Business Profile",
+   "reqd": 1
+  },
+  {
+   "fieldname": "occasion_type",
+   "fieldtype": "Select",
+   "default": "Promotional",
+   "in_list_view": 1,
+   "label": "Occasion Type",
+   "options": "Promotional\nBirthday\nWedding Anniversary\nCustom Occasion\nGeneral"
+  },
+  {
+   "fieldname": "template_category",
+   "fieldtype": "Select",
+   "default": "Marketing",
+   "in_list_view": 1,
+   "label": "Template Category",
+   "options": "Marketing\nUtility\nAuthentication"
+  },
+  {
+   "fieldname": "template_language",
+   "fieldtype": "Select",
+   "default": "en",
+   "label": "Template Language",
+   "options": "en\nen_US\nhi\ngu\nmr\nta\nte"
+  },
+  {
+   "fieldname": "whatsapp_template_id",
+   "fieldtype": "Data",
+   "label": "WhatsApp Template ID"
+  },
+  {
+   "fieldname": "approval_status",
+   "fieldtype": "Select",
+   "default": "Draft",
+   "in_list_view": 1,
+   "label": "Approval Status",
+   "options": "Draft\nPending\nApproved\nRejected\nPaused"
+  },
+  {
+   "fieldname": "active",
+   "fieldtype": "Check",
+   "default": "1",
+   "label": "Active"
+  },
+  {
+   "fieldname": "section_body",
+   "fieldtype": "Section Break",
+   "label": "Template Content"
+  },
+  {
+   "fieldname": "header_type",
+   "fieldtype": "Select",
+   "default": "None",
+   "label": "Header Type",
+   "options": "None\nText\nImage\nVideo"
+  },
+  {
+   "fieldname": "header_text",
+   "fieldtype": "Data",
+   "label": "Header Text"
+  },
+  {
+   "fieldname": "message_body",
+   "fieldtype": "Small Text",
+   "label": "Message Body",
+   "reqd": 1
+  },
+  {
+   "fieldname": "footer",
+   "fieldtype": "Data",
+   "label": "Footer"
+  },
+  {
+   "fieldname": "buttons",
+   "fieldtype": "Table",
+   "label": "Buttons",
+   "options": "WhatsApp Template Button"
+  },
+  {
+   "fieldname": "section_placeholders",
+   "fieldtype": "Section Break",
+   "label": "Dynamic Placeholders"
+  },
+  {
+   "fieldname": "placeholder_help",
+   "fieldtype": "HTML",
+   "options": "<div class=\"alert alert-info\">Use <code>{{customer_name}}</code>, <code>{{partner_name}}</code>, <code>{{discount_percentage}}</code>, <code>{{coupon_code}}</code>, <code>{{expiry_date}}</code>, <code>{{business_name}}</code> as dynamic placeholders. They are substituted at send time.</div>"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-12-23 10:10:00.000000",
+ "modified_by": "Administrator",
+ "module": "WhatsApp Marketing",
+ "name": "WhatsApp Template",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Business Admin",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Business Manager",
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Business Viewer"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "title_field": "template_name",
+ "track_changes": 1
+}

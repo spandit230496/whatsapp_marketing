@@ -1,0 +1,53 @@
+{
+ "actions": [],
+ "creation": "2026-12-23 10:20:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "button_type",
+  "button_text",
+  "button_url",
+  "phone_number"
+ ],
+ "fields": [
+  {
+   "fieldname": "button_type",
+   "fieldtype": "Select",
+   "default": "URL",
+   "in_list_view": 1,
+   "label": "Button Type",
+   "options": "URL\nPhone Number\nQuick Reply\nCall"
+  },
+  {
+   "fieldname": "button_text",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Button Text",
+   "reqd": 1
+  },
+  {
+   "fieldname": "button_url",
+   "fieldtype": "Data",
+   "label": "Button URL",
+   "options": "URL"
+  },
+  {
+   "fieldname": "phone_number",
+   "fieldtype": "Data",
+   "label": "Phone Number"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-23 10:20:00.000000",
+ "modified_by": "Administrator",
+ "module": "WhatsApp Marketing",
+ "name": "WhatsApp Template Button",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

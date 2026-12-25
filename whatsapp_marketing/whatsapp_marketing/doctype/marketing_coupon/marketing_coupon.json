@@ -1,0 +1,181 @@
+{
+ "actions": [],
+ "creation": "2026-12-23 12:20:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "coupon_code",
+  "business",
+  "customer",
+  "campaign",
+  "occasion_campaign",
+  "occasion_type",
+  "offer",
+  "section_status",
+  "issue_date",
+  "expiry_date",
+  "redemption_status",
+  "redeemed_date",
+  "redeemed_via",
+  "usage_count",
+  "max_usage"
+ ],
+ "fields": [
+  {
+   "fieldname": "coupon_code",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Coupon Code",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "business",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Business",
+   "options": "Business Profile",
+   "reqd": 1
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Customer",
+   "options": "Customer Contact",
+   "reqd": 1
+  },
+  {
+   "fieldname": "campaign",
+   "fieldtype": "Link",
+   "label": "Campaign",
+   "options": "Marketing Campaign"
+  },
+  {
+   "fieldname": "occasion_campaign",
+   "fieldtype": "Link",
+   "label": "Occasion Campaign",
+   "options": "Occasion Campaign"
+  },
+  {
+   "fieldname": "occasion_type",
+   "fieldtype": "Select",
+   "label": "Occasion Type",
+   "options": "Birthday\nWedding Anniversary\nPromotional\nGeneral"
+  },
+  {
+   "fieldname": "offer",
+   "fieldtype": "Link",
+   "label": "Offer",
+   "options": "Occasion Offer"
+  },
+  {
+   "fieldname": "section_status",
+   "fieldtype": "Section Break",
+   "label": "Status"
+  },
+  {
+   "fieldname": "issue_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Issue Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "expiry_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Expiry Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "redemption_status",
+   "fieldtype": "Select",
+   "default": "Unused",
+   "in_list_view": 1,
+   "label": "Redemption Status",
+   "options": "Unused\nUsed\nExpired"
+  },
+  {
+   "fieldname": "redeemed_date",
+   "fieldtype": "Datetime",
+   "label": "Redeemed Date"
+  },
+  {
+   "fieldname": "redeemed_via",
+   "fieldtype": "Data",
+   "label": "Redeemed Via"
+  },
+  {
+   "fieldname": "usage_count",
+   "fieldtype": "Int",
+   "default": "0",
+   "label": "Usage Count"
+  },
+  {
+   "fieldname": "max_usage",
+   "fieldtype": "Int",
+   "default": "1",
+   "label": "Max Usage"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-12-23 12:20:00.000000",
+ "modified_by": "Administrator",
+ "module": "WhatsApp Marketing",
+ "name": "Marketing Coupon",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Business Admin",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Business Manager",
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Business Viewer"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

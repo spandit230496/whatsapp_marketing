@@ -1,0 +1,283 @@
+{
+ "actions": [],
+ "creation": "2026-12-23 09:10:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "business",
+  "customer",
+  "campaign",
+  "occasion_campaign",
+  "campaign_log",
+  "message_type",
+  "whatsapp_template",
+  "sending_mode",
+  "scheduled_datetime",
+  "status",
+  "message_content",
+  "media_url",
+  "coupon_code",
+  "offer",
+  "discount_percentage",
+  "expiry_date",
+  "section_delivery",
+  "wamid",
+  "retry_count",
+  "attempt_count",
+  "priority",
+  "last_attempt_at",
+  "processed_at",
+  "api_response",
+  "error_message",
+  "last_error",
+  "sent_date",
+  "delivered_date",
+  "read_date",
+  "idempotency_key"
+ ],
+ "fields": [
+  {
+   "fieldname": "business",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Business",
+   "options": "Business Profile",
+   "reqd": 1
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Customer",
+   "options": "Customer Contact",
+   "reqd": 1
+  },
+  {
+   "fieldname": "campaign",
+   "fieldtype": "Link",
+   "label": "Campaign",
+   "options": "Marketing Campaign"
+  },
+  {
+   "fieldname": "occasion_campaign",
+   "fieldtype": "Link",
+   "label": "Occasion Campaign",
+   "options": "Occasion Campaign"
+  },
+  {
+   "fieldname": "campaign_log",
+   "fieldtype": "Link",
+   "label": "Campaign Log",
+   "options": "Campaign Log"
+  },
+  {
+   "fieldname": "message_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Message Type",
+   "options": "Marketing\nBirthday\nWedding Anniversary\nCustom",
+   "reqd": 1
+  },
+  {
+   "fieldname": "whatsapp_template",
+   "fieldtype": "Link",
+   "label": "WhatsApp Template",
+   "options": "WhatsApp Template"
+  },
+  {
+   "fieldname": "sending_mode",
+   "fieldtype": "Select",
+   "default": "Automatic",
+   "in_list_view": 1,
+   "label": "Sending Mode",
+   "options": "Automatic\nManual",
+   "reqd": 1
+  },
+  {
+   "fieldname": "scheduled_datetime",
+   "fieldtype": "Datetime",
+   "label": "Scheduled Date and Time"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "default": "Pending",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Pending\nQueued\nSending\nSent\nDelivered\nRead\nFailed\nCancelled",
+   "reqd": 1
+  },
+  {
+   "fieldname": "message_content",
+   "fieldtype": "Text",
+   "label": "Message Content"
+  },
+  {
+   "fieldname": "media_url",
+   "fieldtype": "Data",
+   "label": "Media URL"
+  },
+  {
+   "fieldname": "coupon_code",
+   "fieldtype": "Link",
+   "label": "Coupon Code",
+   "options": "Marketing Coupon"
+  },
+  {
+   "fieldname": "offer",
+   "fieldtype": "Link",
+   "label": "Offer",
+   "options": "Occasion Offer"
+  },
+  {
+   "fieldname": "discount_percentage",
+   "fieldtype": "Float",
+   "label": "Discount Percentage"
+  },
+  {
+   "fieldname": "expiry_date",
+   "fieldtype": "Date",
+   "label": "Expiry Date"
+  },
+  {
+   "fieldname": "section_delivery",
+   "fieldtype": "Section Break",
+   "label": "Delivery Tracking"
+  },
+  {
+   "fieldname": "wamid",
+   "fieldtype": "Data",
+   "label": "WhatsApp Message ID (WAMID)"
+  },
+  {
+   "fieldname": "retry_count",
+   "fieldtype": "Int",
+   "label": "Retry Count",
+   "read_only": 1
+  },
+  {
+   "fieldname": "attempt_count",
+   "fieldtype": "Int",
+   "default": "0",
+   "label": "Attempt Count",
+   "read_only": 1
+  },
+  {
+   "fieldname": "priority",
+   "fieldtype": "Select",
+   "default": "2",
+   "in_list_view": 1,
+   "label": "Priority",
+   "options": "1\n2\n3"
+  },
+  {
+   "fieldname": "last_attempt_at",
+   "fieldtype": "Datetime",
+   "label": "Last Attempt At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "processed_at",
+   "fieldtype": "Datetime",
+   "label": "Processed At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "api_response",
+   "fieldtype": "Long Text",
+   "label": "API Response"
+  },
+  {
+   "fieldname": "error_message",
+   "fieldtype": "Small Text",
+   "label": "Error Message"
+  },
+  {
+   "fieldname": "last_error",
+   "fieldtype": "Long Text",
+   "label": "Last Error",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sent_date",
+   "fieldtype": "Datetime",
+   "label": "Sent Date"
+  },
+  {
+   "fieldname": "delivered_date",
+   "fieldtype": "Datetime",
+   "label": "Delivered Date"
+  },
+  {
+   "fieldname": "read_date",
+   "fieldtype": "Datetime",
+   "label": "Read Date"
+  },
+  {
+   "fieldname": "idempotency_key",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Idempotency Key",
+   "unique": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-12-23 09:10:00.000000",
+ "modified_by": "Administrator",
+ "module": "WhatsApp Marketing",
+ "name": "Message Queue",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Business Admin",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Business Manager",
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Business Viewer"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

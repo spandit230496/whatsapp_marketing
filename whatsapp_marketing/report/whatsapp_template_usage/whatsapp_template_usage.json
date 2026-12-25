@@ -1,0 +1,35 @@
+{
+ "add_total_row": 0,
+ "columns": [],
+ "creation": "2026-12-23 16:30:00.000000",
+ "disabled": 0,
+ "docstatus": 0,
+ "doctype": "Report",
+ "filters": [],
+ "idx": 0,
+ "is_standard": "Yes",
+ "letter_head": null,
+ "modified": "2026-12-23 16:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "WhatsApp Marketing",
+ "name": "WhatsApp Template Usage",
+ "owner": "Administrator",
+ "ref_doctype": "WhatsApp Template",
+ "report_name": "WhatsApp Template Usage",
+ "report_type": "Query Report",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Business Admin"
+  },
+  {
+   "role": "Business Manager"
+  },
+  {
+   "role": "Business Viewer"
+  }
+ ],
+ "query": "SELECT t.business AS `Business:Link/Business Profile:130`, t.template_name AS `Template:Data:180`, t.template_language AS `Language:Data:80`, t.template_category AS `Category:Select:110`, t.status AS `Status:Select:90` FROM `tabWhatsApp Template` t WHERE t.docstatus<2 ORDER BY t.modified DESC"
+}

@@ -1,0 +1,246 @@
+{
+ "actions": [],
+ "creation": "2026-12-23 11:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "campaign_name",
+  "business",
+  "campaign_type",
+  "campaign_status",
+  "section_content",
+  "campaign_description",
+  "advertisement_image",
+  "advertisement_video",
+  "promotional_content",
+  "section_target",
+  "target_customer_group",
+  "target_customer_segment",
+  "recipients",
+  "whatsapp_template",
+  "section_schedule",
+  "start_date",
+  "end_date",
+  "scheduled_datetime",
+  "sending_mode",
+  "section_tracking",
+  "eligible_count",
+  "sent_count",
+  "delivered_count",
+  "failed_count",
+  "last_run_at"
+ ],
+ "fields": [
+  {
+   "fieldname": "campaign_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Campaign Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "business",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Business",
+   "options": "Business Profile",
+   "reqd": 1
+  },
+  {
+   "fieldname": "campaign_type",
+   "fieldtype": "Select",
+   "default": "Product Promotion",
+   "in_list_view": 1,
+   "label": "Campaign Type",
+   "options": "Product Promotion\nDiscount Campaign\nNew Product Launch\nFestival Offers\nSeasonal Offers\nGeneral Advertisement\nCustom Campaign",
+   "reqd": 1
+  },
+  {
+   "fieldname": "campaign_status",
+   "fieldtype": "Select",
+   "default": "Draft",
+   "in_list_view": 1,
+   "label": "Campaign Status",
+   "options": "Draft\nScheduled\nRunning\nCompleted\nCancelled\nFailed"
+  },
+  {
+   "fieldname": "section_content",
+   "fieldtype": "Section Break",
+   "label": "Campaign Content"
+  },
+  {
+   "fieldname": "campaign_description",
+   "fieldtype": "Text",
+   "label": "Campaign Description"
+  },
+  {
+   "fieldname": "advertisement_image",
+   "fieldtype": "Attach Image",
+   "label": "Advertisement Image"
+  },
+  {
+   "fieldname": "advertisement_video",
+   "fieldtype": "Attach",
+   "label": "Advertisement Video"
+  },
+  {
+   "fieldname": "promotional_content",
+   "fieldtype": "Text Editor",
+   "label": "Promotional Content"
+  },
+  {
+   "fieldname": "section_target",
+   "fieldtype": "Section Break",
+   "label": "Target Audience"
+  },
+  {
+   "fieldname": "target_customer_group",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Target Customer Group",
+   "options": "Customer Group"
+  },
+  {
+   "fieldname": "target_customer_segment",
+   "fieldtype": "Data",
+   "label": "Target Customer Segment"
+  },
+  {
+   "fieldname": "recipients",
+   "fieldtype": "Table",
+   "label": "Recipients",
+   "options": "Campaign Recipient"
+  },
+  {
+   "fieldname": "whatsapp_template",
+   "fieldtype": "Link",
+   "label": "WhatsApp Template",
+   "options": "WhatsApp Template"
+  },
+  {
+   "fieldname": "section_schedule",
+   "fieldtype": "Section Break",
+   "label": "Schedule & Sending"
+  },
+  {
+   "fieldname": "start_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Start Date"
+  },
+  {
+   "fieldname": "end_date",
+   "fieldtype": "Date",
+   "label": "End Date"
+  },
+  {
+   "fieldname": "scheduled_datetime",
+   "fieldtype": "Datetime",
+   "label": "Scheduled Date and Time"
+  },
+  {
+   "fieldname": "sending_mode",
+   "fieldtype": "Select",
+   "default": "Automatic",
+   "in_list_view": 1,
+   "label": "Sending Mode",
+   "options": "Automatic\nManual",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_tracking",
+   "fieldtype": "Section Break",
+   "label": "Tracking"
+  },
+  {
+   "fieldname": "eligible_count",
+   "fieldtype": "Int",
+   "label": "Eligible Count",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sent_count",
+   "fieldtype": "Int",
+   "label": "Sent Count",
+   "read_only": 1
+  },
+  {
+   "fieldname": "delivered_count",
+   "fieldtype": "Int",
+   "label": "Delivered Count",
+   "read_only": 1
+  },
+  {
+   "fieldname": "failed_count",
+   "fieldtype": "Int",
+   "label": "Failed Count",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_run_at",
+   "fieldtype": "Datetime",
+   "label": "Last Run At",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-12-23 11:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "WhatsApp Marketing",
+ "name": "Marketing Campaign",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Business Admin",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Business Manager",
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Business Viewer"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "title_field": "campaign_name",
+ "track_changes": 1
+}

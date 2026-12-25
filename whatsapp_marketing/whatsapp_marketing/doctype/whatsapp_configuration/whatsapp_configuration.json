@@ -1,0 +1,148 @@
+{
+ "actions": [],
+ "creation": "2026-12-23 10:00:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "business",
+  "whatsapp_business_phone",
+  "whatsapp_business_account_id",
+  "phone_number_id",
+  "access_token",
+  "graph_api_version",
+  "api_base_url",
+  "verify_token",
+  "app_secret",
+  "active",
+  "section_help",
+  "help_html"
+ ],
+ "fields": [
+  {
+   "fieldname": "business",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Business",
+   "options": "Business Profile",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "whatsapp_business_phone",
+   "fieldtype": "Data",
+   "label": "WhatsApp Business Phone Number"
+  },
+  {
+   "fieldname": "whatsapp_business_account_id",
+   "fieldtype": "Data",
+   "label": "WhatsApp Business Account ID"
+  },
+  {
+   "fieldname": "phone_number_id",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Phone Number ID"
+  },
+  {
+   "fieldname": "access_token",
+   "fieldtype": "Small Text",
+   "label": "Access Token",
+   "reqd": 1
+  },
+  {
+   "default": "v19.0",
+   "fieldname": "graph_api_version",
+   "fieldtype": "Select",
+   "label": "Graph API Version",
+   "options": "v15.0\nv16.0\nv17.0\nv18.0\nv19.0\nv20.0\nv21.0\nv22.0\nv23.0\nv24.0\nv25.0\nv26.0\nv27.0"
+  },
+  {
+   "default": "https://graph.facebook.com",
+   "fieldname": "api_base_url",
+   "fieldtype": "Data",
+   "label": "API Base URL"
+  },
+  {
+   "fieldname": "verify_token",
+   "fieldtype": "Data",
+   "label": "Verify Token"
+  },
+  {
+   "fieldname": "app_secret",
+   "fieldtype": "Password",
+   "label": "App Secret"
+  },
+  {
+   "default": "1",
+   "fieldname": "active",
+   "fieldtype": "Check",
+   "label": "Active"
+  },
+  {
+   "fieldname": "section_help",
+   "fieldtype": "Section Break",
+   "label": "Help"
+  },
+  {
+   "fieldname": "help_html",
+   "fieldtype": "HTML",
+   "options": "<div class=\"alert alert-info\">Store the WhatsApp Cloud API access token here. It is masked in the UI and encrypted at rest. The verify token is used to validate the delivery-status webhook (GET /api/method/whatsapp_marketing.api.webhook.verify).</div>"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-12-24 10:15:27.376483",
+ "modified_by": "Administrator",
+ "module": "WhatsApp Marketing",
+ "name": "WhatsApp Configuration",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Business Admin",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Business Manager",
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Business Viewer"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
