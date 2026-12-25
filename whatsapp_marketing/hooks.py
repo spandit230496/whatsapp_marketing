@@ -225,13 +225,12 @@ override_whitelisted_methods = {
 	"frappe.website.doctype.web_form.web_form.accept": "whatsapp_marketing.api.registration_override.customer_registration_accept",
 }
 
-# Include the customer-registration webform JS via the webform_include_js hook.
-# A NON-standard webform's own `<name>.js` is NOT auto-loaded by Frappe
-# (`add_custom_context_and_script` only runs for `is_standard` webforms), so we
-# inject it here keyed on the webform's doc_type (Customer Contact).
-webform_include_js = {
-	"Customer Contact": ["whatsapp_marketing/web_form/customer_registration/customer_registration.js"],
-}
+# The customer-registration webform is STANDARD (is_standard=1), so Frappe
+# auto-loads its module-path JS via `add_custom_context_and_script`:
+#   whatsapp_marketing/whatsapp_marketing/web_form/customer_registration/customer_registration.js
+# A `webform_include_js` hook pointing at the app-path copy would inject the
+# SAME script a SECOND time (frappe.ready runs twice -> duplicate banner), so
+# no webform_include_js is registered here.
 #
 # each overriding function accepts a `data` argument;
 # generated from the base implementation of the doctype dashboard,

@@ -35,7 +35,8 @@ frappe.ready(function () {
 			frappe.web_form.doc.business = business;
 			frappe.web_form.set_value("business", business);
 			frappe.web_form.set_df_property("business", "read_only", 1);
-			frappe.web_form.set_df_property("business", "hidden", 0);
+			// Keep the business field HIDDEN (webform JSON sets hidden:1). The
+			// customer does not need to see/edit it — it's encoded in the QR.
 			frappe.web_form.set_df_property("business", "label", "Business");
 			frappe.web_form.set_df_property(
 				"business",
